@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  CHETAN SHARMA — PORTFOLIO / RESUME / CAREER DASHBOARD
+  ----------------------------------------------------------------------------
+  CONTENT NOTES
+  • This page uses the resume content supplied by Chetan Sharma.
+  • Profile photo: /assets/profile/Display Picture.png.
+  • Downloadable resume: /assets/resume.pdf.
+  • Dashboard numbers live in the data-target attributes of the stat cards.
+    The Professional Effectiveness Score is calculated from those numbers
+    (see SCORE_MODEL in js/script.js).
+  ============================================================================
+-->
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Chetan Sharma — Technical Content Specialist | Portfolio &amp; Resume</title>
+  <meta name="description" content="Chetan Sharma — Technical Content Specialist focused on GenAI-driven content and learning design. Based in Mandi, Himachal Pradesh, India.">
+  <meta name="author" content="Chetan Sharma">
+  <meta name="theme-color" content="#2f5bea">
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Chetan Sharma — Technical Content Specialist">
+  <meta property="og:description" content="Portfolio, resume and career dashboard of Chetan Sharma, Mandi, Himachal Pradesh, India.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="profile:first_name" content="Chetan">
+  <meta property="profile:last_name" content="Sharma">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chetan Sharma — Technical Content Specialist">
+  <meta name="twitter:description" content="Portfolio, resume and career dashboard of Chetan Sharma.">
+
+  <!-- Inline SVG favicon (no extra file / no 404) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f5bea'/%3E%3Cstop offset='1' stop-color='%237a5af8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'%3ECS%3C/text%3E%3C/svg%3E">
+
+  <!-- Enables JS-only styles; safety net reveals all content if script.js fails to load -->
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    setTimeout(function () { if (!window.__portfolioReady) document.documentElement.classList.add('reveal-all'); }, 2500);
+  </script>
+
+  <!-- Fonts (optional — the site falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured data (Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chetan Sharma",
+    "jobTitle": "Technical Content Specialist",
+    "description": "Technical content specialist with 6 years of experience creating engineering learning and sales-enablement content, using generative AI and AI-assisted visual production.",
+    "image": "assets/profile/Display%20Picture.png",
+    "email": "e07.chetan@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/e07chetan"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mandi",
+      "addressRegion": "Himachal Pradesh",
+      "addressCountry": "IN"
+    },
+    "worksFor": { "@type": "Organization", "name": "Metso India Pvt. Ltd." },
+    "alumniOf": [
+      { "@type": "EducationalOrganization", "name": "Government Polytechnic Hamirpur" },
+      { "@type": "EducationalOrganization", "name": "Shoolini University" }
+    ],
+    "knowsAbout": ["Technical writing", "Instructional design", "Generative AI", "Prompt engineering"]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- ======================= SVG ICON SPRITE ======================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================ HEADER / NAV ============================ -->
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Chetan Sharma — back to top">
+        <span class="brand__mark" aria-hidden="true">CS</span>
+        <span class="brand__text">Chetan Sharma<small>Portfolio &amp; Resume</small></span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+        <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#dashboard">Dashboard</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#education">Education</a></li>
+        <li><a class="nav__link" href="#certifications">Certifications</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#achievements">Achievements</a></li>
+        <li><a class="nav__link" href="#faq">FAQ</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li class="nav__menu-cta"><a class="btn btn--primary btn--block" href="assets/resume.pdf" download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a></li>
+      </ul>
+
+      <!-- REPLACE: resume file at assets/resume.pdf -->
+      <a class="btn btn--primary btn--sm nav__cta" href="assets/resume.pdf" download>
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Resume
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =============================== HERO =============================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1" data-parallax="0.12"></span>
+        <span class="blob blob--2" data-parallax="-0.08"></span>
+        <span class="blob blob--3" data-parallax="0.06"></span>
+        <span class="hero__grid"></span>
+        <span class="shape shape--ring" data-parallax="0.2"></span>
+        <span class="shape shape--dots" data-parallax="-0.1"></span>
+        <span class="shape shape--stripes" data-parallax="0.15"></span>
+        <span class="shape shape--plus"></span>
+        <span class="shape shape--square"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="status-pill" data-reveal>
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span><strong>Current focus</strong> Technical content &amp; learning design</span>
+          </p>
+
+          <p class="hero__hello" data-reveal>Hello, I'm</p>
+          <h1 class="hero__name" id="hero-title" data-reveal>Chetan <span class="text-gradient">Sharma</span></h1>
+
+          <p class="hero__title" data-reveal>
+            <span class="hero__title-line" aria-hidden="true"></span>Technical Content Specialist | GenAI-Driven Content &amp; Learning Design
+          </p>
+
+          <p class="hero__bio" data-reveal>
+            I turn complex engineering and product information into clear, brand-aligned learning and sales-enablement content.
+            I combine mechanical engineering experience with generative AI and AI-assisted visual production, and am currently
+            pursuing a BBA to strengthen my business and stakeholder communication skills.
+          </p>
+
+          <ul class="hero__meta" data-reveal>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Mandi, Himachal Pradesh, India</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Metso India Pvt. Ltd.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Global stakeholder collaboration</li>
+          </ul>
+
+          <div class="hero__ctas" data-reveal>
+            <a class="btn btn--primary btn--lg" href="assets/resume.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://www.linkedin.com/in/e07chetan" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn profile
+            </a>
+            <a class="btn btn--link btn--lg" href="#contact">
+              Contact Me<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal>
+          <div class="profile">
+            <span class="profile__ring" aria-hidden="true"></span>
+            <span class="profile__orbit" aria-hidden="true"><i></i></span>
+            <div class="media media--circle profile__photo">
+              <img src="assets/profile/Display%20Picture.png" alt="Portrait of Chetan Sharma" width="320" height="320" loading="eager">
+            </div>
+          </div>
+
+          <!-- Floating info cards -->
+          <div class="float-card float-card--a">
+            <span class="float-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+            <span><small>Currently working on</small><strong>Technical learning content</strong></span>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="float-card__icon float-card__icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <span><small>Background</small><strong>Engineering × Business</strong></span>
+          </div>
+          <div class="float-card float-card--c">
+            <span class="float-card__icon float-card__icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+            <span><small>Experience</small><strong>6 years</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#dashboard" aria-label="Scroll to Career Dashboard"><span></span></a>
+    </section>
+
+    <!-- ========================== CAREER DASHBOARD ========================== -->
+    <section class="section section--dashboard" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">01</span>Career Dashboard</p>
+          <h2 class="section-title" id="dashboard-title">My professional journey, <span class="text-gradient">at a glance</span></h2>
+          <p class="section-lead">A snapshot of experience, qualifications, technical exposure and knowledge sharing.</p>
+        </header>
+
+        <div class="dashboard">
+          <!--
+            REPLACE: statistics. Edit data-target (and the visible number for no-JS visitors).
+            data-metric names are used by the Professional Effectiveness Score — keep them.
+          -->
+          <div class="stats" data-stagger>
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="experience" data-target="6">6</span><span class="stat__suffix">+</span></p>
+              <h3 class="stat__label">Years of Experience</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:40%"></i></span>
+            </article>
+
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--violet"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="certifications" data-target="16">16</span></p>
+              <h3 class="stat__label">Certifications</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:80%"></i></span>
+            </article>
+
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--teal"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="projects" data-target="100">100</span><span class="stat__suffix">+</span></p>
+              <h3 class="stat__label">CAD Assemblies Built</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:75%"></i></span>
+            </article>
+
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--amber"><svg class="icon" aria-hidden="true"><use href="#i-cog"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="skills" data-target="5">5</span></p>
+              <h3 class="stat__label">Core Skill Areas</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:55%"></i></span>
+            </article>
+
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--rose"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="organizations" data-target="3">3</span></p>
+              <h3 class="stat__label">Employers</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:30%"></i></span>
+            </article>
+
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--blue"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="learningHours" data-target="50">50</span><span class="stat__suffix">+</span></p>
+              <h3 class="stat__label">Vehicles Test-Driven</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:65%"></i></span>
+            </article>
+
+            <article class="stat card spotlight" data-reveal>
+              <div class="stat__top"><span class="stat__icon stat__icon--violet"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span></div>
+              <p class="stat__value"><span class="js-counter" data-metric="achievements" data-target="3">3</span></p>
+              <h3 class="stat__label">Global Knowledge Shares</h3>
+              <span class="stat__bar" aria-hidden="true"><i style="--w:45%"></i></span>
+            </article>
+          </div>
+
+          <!-- Professional Effectiveness Score (calculated in js/script.js → SCORE_MODEL) -->
+          <article class="score card" data-reveal aria-labelledby="score-title">
+            <div class="score__head">
+              <h3 class="score__title" id="score-title">Professional Effectiveness Score</h3>
+              <span class="badge">Resume-based inputs</span>
+            </div>
+
+            <div class="score__body">
+              <div class="gauge" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gauge-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2f5bea"/><stop offset="55%" stop-color="#7a5af8"/><stop offset="100%" stop-color="#0fa3a3"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge__track" cx="60" cy="60" r="52"/>
+                  <circle class="gauge__fill" cx="60" cy="60" r="52" stroke="url(#gauge-grad)"/>
+                </svg>
+              </div>
+              <div class="score__center">
+                <p class="score__value"><span class="js-counter" id="score-value" data-target="60">60</span><small>/100</small></p>
+                <p class="score__band" id="score-band">Strong</p>
+              </div>
+            </div>
+
+            <p class="score__desc">A transparent composite of experience, certifications, skills and delivered work —
+              each measured against a benchmark and weighted.</p>
+
+            <button class="btn btn--soft btn--sm score__toggle" type="button" aria-expanded="false" aria-controls="score-explainer">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>How is this calculated?
+            </button>
+
+            <div class="score__explainer" id="score-explainer">
+              <p class="score__formula">Score = Σ ( min(value ÷ benchmark, 1) × weight )</p>
+              <div class="table-wrap">
+                <table class="score__table">
+                  <caption class="sr-only">Score breakdown by input</caption>
+                  <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">Benchmark</th><th scope="col">Weight</th><th scope="col">Points</th></tr></thead>
+                  <tbody id="score-rows">
+                    <tr><th scope="row">Years of experience</th><td>6</td><td>15</td><td>30</td><td>12.0</td></tr>
+                    <tr><th scope="row">Certifications</th><td>16</td><td>20</td><td>25</td><td>20.0</td></tr>
+                    <tr><th scope="row">Core skill areas</th><td>5</td><td>40</td><td>20</td><td>2.5</td></tr>
+                    <tr><th scope="row">CAD assemblies + knowledge shares</th><td>103</td><td>60</td><td>25</td><td>25.0</td></tr>
+                    <tr><th scope="row"><strong>Total</strong></th><td></td><td></td><td></td><td><strong>60</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="score__fine">Values are read live from the dashboard cards. Benchmarks and weights are editable in
+                <code>SCORE_MODEL</code> (js/script.js). This is an indicative self-assessment, not an external rating.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section section--tint" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">02</span>About Me</p>
+          <h2 class="section-title" id="about-title">The story behind <span class="text-gradient">the work</span></h2>
+          <p class="section-lead">A technical content specialist combining engineering knowledge, learning design and generative AI.</p>
+        </header>
+
+        <div class="about">
+          <div class="about__story" data-stagger>
+            <article class="story card spotlight" data-reveal>
+              <span class="story__num">01</span>
+              <h3 class="story__title"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Professional background</h3>
+              <p>Six years across manufacturing quality inspection, automotive technical training and technical content development for Metso Academy.</p>
+            </article>
+            <article class="story card spotlight" data-reveal>
+              <span class="story__num">02</span>
+              <h3 class="story__title"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Education</h3>
+              <p>Diploma in Mechanical Engineering, with a BBA currently in progress at Shoolini University.</p>
+            </article>
+            <article class="story card spotlight" data-reveal>
+              <span class="story__num">03</span>
+              <h3 class="story__title"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>How my career evolved</h3>
+              <p>Moved from motorcycle manufacturing inspection into automotive learning content, then into technical learning and communications for industrial products.</p>
+            </article>
+            <article class="story card spotlight" data-reveal>
+              <span class="story__num">04</span>
+              <h3 class="story__title"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>What motivates me</h3>
+              <p>Making complex engineering and product information clear, useful and visually engaging for learners and stakeholders.</p>
+            </article>
+            <article class="story card spotlight" data-reveal>
+              <span class="story__num">05</span>
+              <h3 class="story__title"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>What I'm doing now</h3>
+              <p>Developing technical learning content, presentations and documentation, while applying generative AI to content and visual workflows.</p>
+            </article>
+            <article class="story card spotlight" data-reveal>
+              <span class="story__num">06</span>
+              <h3 class="story__title"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>What I want to do next</h3>
+              <p>Continue combining technical content, learning design and applied AI, supported by business and stakeholder communication skills.</p>
+            </article>
+          </div>
+
+          <aside class="glance card" data-reveal aria-labelledby="glance-title">
+            <span class="glance__stripes" aria-hidden="true"></span>
+            <h3 class="glance__title" id="glance-title">At a glance</h3>
+            <dl class="glance__list">
+              <div><dt>Based in</dt><dd>Mandi, Himachal Pradesh, India</dd></div>
+              <div><dt>Current role</dt><dd>Technical Content Specialist</dd></div>
+              <div><dt>Organization</dt><dd>Metso India Pvt. Ltd.</dd></div>
+              <div><dt>Education</dt><dd>Diploma (Mech. Engg.) · BBA</dd></div>
+              <div><dt>Focus</dt><dd>Learning content · Generative AI</dd></div>
+              <div><dt>Experience</dt><dd>6 years</dd></div>
+            </dl>
+            <a class="btn btn--primary btn--block" href="assets/resume.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download full resume</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EXPERIENCE ============================ -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">03</span>Professional Experience</p>
+          <h2 class="section-title" id="experience-title">Where I've <span class="text-gradient">made an impact</span></h2>
+          <p class="section-lead">Roles, achievements and the tools behind them — most recent first.</p>
+        </header>
+
+        <ol class="timeline">
+          <!-- Current role -->
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__node timeline__node--active" aria-hidden="true"></span>
+            <article class="job card spotlight">
+              <header class="job__head">
+                <div class="media media--circle media--logo">
+                  <img src="assets/company-logos/metso_logo.jpg" alt="Metso logo" width="60" height="60" loading="lazy">
+                </div>
+                <div class="job__id">
+                  <h3 class="job__company">Metso India Pvt. Ltd.</h3>
+                  <p class="job__title">Technical Content Specialist</p>
+                </div>
+                <span class="badge badge--live">Current</span>
+              </header>
+              <ul class="job__meta">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>2025 – Present</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>India</li>
+              </ul>
+              <p class="job__desc">Create technical learning content, product presentations and structured documentation for Metso Academy, partnering with global subject-matter experts and Marketing/Communications.</p>
+              <h4 class="job__sub">Key achievements</h4>
+              <ul class="job__wins">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Turn raw technical input into ready-to-use learning material, reducing reliance on subject-matter expert time.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Apply generative AI and prompt engineering to speed up content and visual production while retaining technical and brand review.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Received a Kudos Award for accurate animations and visual assets for Horizontal Grinding Mills learning modules; nominated for a Gold Award.</li>
+              </ul>
+              <ul class="chips" aria-label="Tools and competencies">
+                <li class="chip">Prompt engineering</li><li class="chip">Visual production</li><li class="chip">Technical writing</li><li class="chip">Brand governance</li>
+              </ul>
+              <a class="btn btn--soft btn--sm job__kra" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Open detailed resume
+              </a>
+            </article>
+          </li>
+
+          <!-- Previous role -->
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__node" aria-hidden="true"></span>
+            <article class="job card spotlight">
+              <header class="job__head">
+                <div class="media media--circle media--logo media--initial">
+                  <span class="media__ph"><span class="media__initial" role="img" aria-label="Strategic Learning Solutions">S</span></span>
+                </div>
+                <div class="job__id">
+                  <h3 class="job__company">Strategic Learning Solutions</h3>
+                  <p class="job__title">Content Developer</p>
+                </div>
+              </header>
+              <ul class="job__meta">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>2023 – 2024</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>India</li>
+              </ul>
+              <p class="job__desc">Developed technical and product training content for automotive clients, converting engineering product information into learner-friendly material.</p>
+              <h4 class="job__sub">Key achievements</h4>
+              <ul class="job__wins">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Created training content for Maruti Suzuki, Hero MotoCorp, Hyundai, Kia and MG.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Visited 60+ dealerships and test-drove 50+ vehicles to validate content and gather field insights.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Produced multimedia learning and presentation assets using Adobe Creative Suite.</li>
+              </ul>
+              <ul class="chips" aria-label="Tools and competencies">
+                <li class="chip">Adobe Creative Suite</li><li class="chip">Instructional design</li><li class="chip">Automotive products</li>
+              </ul>
+              <a class="btn btn--soft btn--sm job__kra" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Open detailed resume
+              </a>
+            </article>
+          </li>
+
+          <!-- Earlier role -->
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__node" aria-hidden="true"></span>
+            <article class="job card spotlight">
+              <header class="job__head">
+                <div class="media media--circle media--logo">
+                  <img src="assets/company-logos/Suzuki-motorcycle.jpg" alt="Suzuki logo" width="60" height="60" loading="lazy">
+                </div>
+                <div class="job__id">
+                  <h3 class="job__company">Suzuki Motorcycle India Pvt. Ltd.</h3>
+                  <p class="job__title">Junior Inspector</p>
+                </div>
+              </header>
+              <ul class="job__meta">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>2020 – 2023</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>India</li>
+              </ul>
+              <p class="job__desc">Performed quality inspections against defined standards in a high-volume motorcycle manufacturing environment.</p>
+              <h4 class="job__sub">Key achievements</h4>
+              <ul class="job__wins">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Supported consistent process compliance through inspections against defined quality standards.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Authored SOPs and work instructions to standardize inspection execution.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Created training materials to support consistent practices across the team.</li>
+              </ul>
+              <ul class="chips" aria-label="Tools and competencies">
+                <li class="chip">Quality inspection</li><li class="chip">SOPs</li><li class="chip">Work instructions</li>
+              </ul>
+              <a class="btn btn--soft btn--sm job__kra" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Open detailed resume
+              </a>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================= EDUCATION ============================= -->
+    <section class="section section--tint" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">04</span>Education</p>
+          <h2 class="section-title" id="education-title">A <span class="text-gradient">multidisciplinary</span> foundation</h2>
+          <p class="section-lead">Mechanical engineering provides the technical foundation; a BBA is building business and stakeholder communication skills.</p>
+        </header>
+
+        <div class="edu">
+          <article class="edu__card card spotlight edu__card--eng" data-reveal>
+            <span class="edu__tag"><svg class="icon" aria-hidden="true"><use href="#i-cog"/></svg>Engineering</span>
+            <h3 class="edu__degree">Diploma in Mechanical Engineering</h3>
+            <p class="edu__inst">Government Polytechnic Hamirpur</p>
+            <ul class="edu__meta">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Completed 2020</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Hamirpur, Himachal Pradesh</li>
+            </ul>
+            <p class="edu__label">Specialization</p>
+            <p>Mechanical engineering</p>
+            <p class="edu__label">Important subjects</p>
+            <ul class="chips chips--sm">
+              <li class="chip">CAD assemblies</li><li class="chip">3D modeling</li><li class="chip">Quality inspection</li><li class="chip">Technical documentation</li>
+            </ul>
+            <p class="edu__label">Highlights</p>
+            <ul class="edu__list">
+              <li>Built 100+ CAD assemblies through independent projects.</li>
+              <li>Hands-on exposure to SOLIDWORKS and Siemens NX/UG NX.</li>
+            </ul>
+          </article>
+
+          <!-- The connector that communicates the non-linear journey -->
+          <div class="edu__bridge" data-reveal aria-hidden="true">
+            <span class="edu__bridge-line"></span>
+            <span class="edu__bridge-node">
+              <svg class="icon"><use href="#i-sparkle"/></svg>
+              <strong>Multi&shy;disciplinary</strong>
+              <small>Engineering × Business</small>
+            </span>
+            <span class="edu__bridge-line"></span>
+          </div>
+
+          <article class="edu__card card spotlight edu__card--biz" data-reveal>
+            <span class="edu__tag edu__tag--biz"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Business</span>
+            <h3 class="edu__degree">Bachelor of Business Administration (BBA)</h3>
+            <p class="edu__inst">Shoolini University</p>
+            <ul class="edu__meta">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Currently pursuing</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>India</li>
+            </ul>
+            <p class="edu__label">Specialization</p>
+            <p>Business Administration</p>
+            <p class="edu__label">Important subjects</p>
+            <ul class="chips chips--sm">
+              <li class="chip">Business communication</li><li class="chip">Stakeholder communication</li><li class="chip">Business fundamentals</li><li class="chip">Currently studying</li>
+            </ul>
+            <p class="edu__label">Highlights</p>
+            <ul class="edu__list">
+              <li>Currently completing the BBA.</li>
+              <li>Building business and stakeholder communication skills.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- How the two disciplines combine — REPLACE wording as needed -->
+        <div class="blend card" data-reveal>
+          <h3 class="blend__title">Where the two meet</h3>
+          <ul class="blend__list">
+            <li><span class="blend__dot blend__dot--eng"></span>Mechanical engineering foundation</li>
+            <li class="blend__plus" aria-hidden="true">+</li>
+            <li><span class="blend__dot blend__dot--biz"></span>Business and stakeholder communication</li>
+            <li class="blend__plus" aria-hidden="true">=</li>
+            <li><span class="blend__dot blend__dot--mix"></span>Clear, technically accurate content</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== CERTIFICATIONS =========================== -->
+    <section class="section" id="certifications" aria-labelledby="cert-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">05</span>Certifications</p>
+          <h2 class="section-title" id="cert-title">Certifications &amp; <span class="text-gradient">knowledge sharing</span></h2>
+          <p class="section-lead">Professional credentials and internal learning sessions.</p>
+        </header>
+
+        <div class="filters" role="toolbar" aria-label="Filter certifications by category" data-reveal>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="technical" aria-pressed="false">Design &amp; AI</button>
+          <button class="filter" type="button" data-filter="business" aria-pressed="false">Professional Development &amp; Sharing</button>
+          <button class="filter" type="button" data-filter="content" aria-pressed="false">Content &amp; Learning</button>
+          <button class="filter" type="button" data-filter="other" aria-pressed="false">Marketing</button>
+        </div>
+        <p class="sr-only" id="cert-status" aria-live="polite"></p>
+
+        <div class="certs" id="cert-grid" data-stagger>
+          <article class="cert card spotlight" data-category="technical" data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Adobe.jpg" alt="Adobe logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--technical">Design &amp; AI</span>
+            </div>
+            <h3 class="cert__name">Adobe Graphic Designer: Design that Demands Attention</h3>
+            <p class="cert__issuer">Adobe</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>August 2026</dd></div><div><dt>Credential ID</dt><dd>CWZT708JMAOO</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Layout design</li><li class="chip">Visual storytelling</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Adobe%20Graphic%20Designer%205%20courses.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="content" data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Adobe.jpg" alt="Adobe logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--content">Content &amp; Learning</span>
+            </div>
+            <h3 class="cert__name">Generative AI Content Creation</h3>
+            <p class="cert__issuer">Adobe</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>June 2026</dd></div><div><dt>Credential ID</dt><dd>ZTCCWLU8ZWAL</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">AI content creation</li><li class="chip">Adobe Express</li><li class="chip">Prompt engineering</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Generative%20AI%20Content%20Creation.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="content" data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/University%20of%20Michigan.jpg" alt="University of Michigan logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--content">Content &amp; Learning</span>
+            </div>
+            <h3 class="cert__name">Generative AI as a Learning Design Partner</h3>
+            <p class="cert__issuer">University of Michigan</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>March 2026</dd></div><div><dt>Credential ID</dt><dd>J69T7TWOVMMX</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Generative AI</li><li class="chip">Learning design</li><li class="chip">Prompt engineering</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Generative%20AI%20as%20a%20Learning%20Design%20Partner.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Shoolini%20university.jpg" alt="Shoolini University logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Entrepreneurship 101</h3>
+            <p class="cert__issuer">Shoolini University</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>November 2025</dd></div><div><dt>Credential ID</dt><dd>ZN2kjCxKVX</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Entrepreneurship</li><li class="chip">Business acumen</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Entrepreneurship%20101%20certificate%20-%20Shoolini.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Shoolini%20university.jpg" alt="Shoolini University logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Professional Communication &amp; Personal Development</h3>
+            <p class="cert__issuer">Shoolini University</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>November 2025</dd></div><div><dt>Credential ID</dt><dd>if8ciFKVdC</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Professional communication</li><li class="chip">Personal development</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Professional%20communication%20and%20personal%20development%20certificate%20-%20Shoolini.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/metso_logo.jpg" alt="Metso logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">7 Habits of Highly Effective People</h3>
+            <p class="cert__issuer">Metso</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>July 2025</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Leadership</li><li class="chip">Strategic thinking</li><li class="chip">Interpersonal skills</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/7%20Habits%20of%20highly%20effective%20people.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="content" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/outskillcom_logo.jpg" alt="Outskill logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--content">Content &amp; Learning</span>
+            </div>
+            <h3 class="cert__name">Generative AI Mastermind</h3>
+            <p class="cert__issuer">Outskill</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>January 2026</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Generative AI</li></ul>
+            <span class="cert__link">Certificate PDF not found</span>
+          </article>
+
+          <article class="cert card spotlight" data-category="technical" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Adobe.jpg" alt="Adobe logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--technical">Design &amp; AI</span>
+            </div>
+            <h3 class="cert__name">Image Editing</h3>
+            <p class="cert__issuer">Adobe</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>July 2026</dd></div><div><dt>Credential ID</dt><dd>L9QO1UZAWLK2</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Image editing</li><li class="chip">Visual design</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Image%20Editing.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="technical" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Adobe.jpg" alt="Adobe logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--technical">Design &amp; AI</span>
+            </div>
+            <h3 class="cert__name">Design Fundamentals with AI</h3>
+            <p class="cert__issuer">Adobe</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>June 2026</dd></div><div><dt>Credential ID</dt><dd>I1RR0RDR5A1C</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Graphic design</li><li class="chip">Visual design</li><li class="chip">Layout composition</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Design%20Fundamentals%20with%20AI.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/metso_logo.jpg" alt="Metso logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Mastering Persuasive Communication</h3>
+            <p class="cert__issuer">Metso</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>April 2026</dd></div><div><dt>Credential ID</dt><dd>MMZXLWW99GXK</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Persuasive communication</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Mastering%20Persuasive%20Communication.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/learnkarts_logo.jpg" alt="LearnKartS logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Effective Collaboration &amp; Teamwork Skills for Professionals</h3>
+            <p class="cert__issuer">LearnKartS</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>January 2026</dd></div><div><dt>Credential ID</dt><dd>58XY5IADFRK3</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Collaboration</li><li class="chip">Teamwork</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Effective%20Collaboration%20%26%20Teamwork%20Skills%20for%20Professionals.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="technical" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Adobe.jpg" alt="Adobe logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--technical">Design &amp; AI</span>
+            </div>
+            <h3 class="cert__name">Graphic Design</h3>
+            <p class="cert__issuer">Adobe</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>January 2026</dd></div><div><dt>Credential ID</dt><dd>AE0GLKRIBCDY</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Adobe Illustrator</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Graphic%20Design.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="other" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Internshala.jpg" alt="Internshala logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--other">Marketing</span>
+            </div>
+            <h3 class="cert__name">Digital Marketing</h3>
+            <p class="cert__issuer">Internshala</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>February 2023</dd></div><div><dt>Credential ID</dt><dd>3m88ycsu5ez</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Digital marketing</li></ul>
+            <span class="cert__link">Certificate PDF not found</span>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/Starweaver.jpg" alt="Starweaver logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Personal Productivity, Time Management and Prioritization</h3>
+            <p class="cert__issuer">Starweaver</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>January 2026</dd></div><div><dt>Credential ID</dt><dd>5GJKYHXNBYA3</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Productivity</li><li class="chip">Time management</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Personal%20Productivity%2C%20Time%20Management%20and%20Prioritization.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/learnkarts_logo.jpg" alt="LearnKartS logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Time Management Skills</h3>
+            <p class="cert__issuer">LearnKartS</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>December 2025</dd></div><div><dt>Credential ID</dt><dd>CEAPC4YMS7U4</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Time management</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Time%20Management%20Skills.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-expanded-only hidden data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/learnkarts_logo.jpg" alt="LearnKartS logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Professional Development</span>
+            </div>
+            <h3 class="cert__name">Effective Communication Skills</h3>
+            <p class="cert__issuer">LearnKartS</p>
+            <dl class="cert__meta"><div><dt>Issued</dt><dd>January 2026</dd></div><div><dt>Credential ID</dt><dd>ZPWNSGXVTB76</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Communication</li></ul>
+            <a class="cert__link" href="assets/Files/Certification%20pdfs/Effective%20Communication%20Skills.pdf" target="_blank" rel="noopener noreferrer">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/metso_logo.jpg" alt="Metso logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Knowledge Sharing</span>
+            </div>
+            <h3 class="cert__name">Animation and Simulation</h3>
+            <p class="cert__issuer">Metso</p>
+            <dl class="cert__meta"><div><dt>Presented</dt><dd>September 2025</dd></div><div><dt>Audience</dt><dd>Internal global team</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Animation</li><li class="chip">Simulation</li></ul>
+            <span class="cert__link">Internal session</span>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/metso_logo.jpg" alt="Metso logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Knowledge Sharing</span>
+            </div>
+            <h3 class="cert__name">AI vs. Me</h3>
+            <p class="cert__issuer">Metso</p>
+            <dl class="cert__meta"><div><dt>Presented</dt><dd>June 2026</dd></div><div><dt>Audience</dt><dd>Internal global team</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Applied AI</li><li class="chip">Knowledge sharing</li></ul>
+            <span class="cert__link">Internal session</span>
+          </article>
+
+          <article class="cert card spotlight" data-category="business" data-reveal>
+            <div class="cert__top">
+              <div class="media media--circle media--logo media--sm">
+                <img src="assets/certification-logos/metso_logo.jpg" alt="Metso logo" width="48" height="48" loading="lazy">
+              </div>
+              <span class="cert__cat cert__cat--business">Knowledge Sharing</span>
+            </div>
+            <h3 class="cert__name">Exponential Growth and Feedback Dynamics</h3>
+            <p class="cert__issuer">Metso</p>
+            <dl class="cert__meta"><div><dt>Presented</dt><dd>August 2026</dd></div><div><dt>Audience</dt><dd>Internal global team</dd></div></dl>
+            <ul class="chips chips--sm"><li class="chip">Feedback dynamics</li><li class="chip">Knowledge sharing</li></ul>
+            <span class="cert__link">Internal session</span>
+          </article>
+        </div>
+        <div class="cert__view-all" data-reveal>
+          <button class="btn btn--soft" id="cert-toggle" type="button" aria-expanded="false" aria-controls="cert-grid">View all 16 certifications</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= SKILLS & EXPERTISE ========================= -->
+    <section class="section section--tint" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">06</span>Skills &amp; Expertise</p>
+          <h2 class="section-title" id="skills-title">What I <span class="text-gradient">bring to the table</span></h2>
+          <p class="section-lead">Skills and tools from my resume, organized by area rather than self-assigned proficiency.</p>
+        </header>
+
+        <div class="skill-tools" data-reveal>
+          <div class="legend" aria-label="Skill areas">
+            <span><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span>
+            <span><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span>
+            <span><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span>
+            <span><i class="lvl" data-l="4" aria-hidden="true"></i>Engineering &amp; quality</span>
+          </div>
+          <div class="filters filters--sm" role="toolbar" aria-label="Highlight skills by area">
+            <button class="filter is-active" type="button" data-level-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-level-filter="4" aria-pressed="false">Engineering</button>
+            <button class="filter" type="button" data-level-filter="3" aria-pressed="false">Collaboration</button>
+            <button class="filter" type="button" data-level-filter="2" aria-pressed="false">Content</button>
+            <button class="filter" type="button" data-level-filter="1" aria-pressed="false">AI &amp; tools</button>
+          </div>
+        </div>
+        <p class="sr-only" id="skill-status" aria-live="polite"></p>
+
+        <!-- Skills are listed without assigning proficiency ratings not stated in the resume. -->
+        <div class="skills" id="skills-grid" data-stagger>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>Technical Skills</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="4"><span>Mechanical engineering fundamentals</span><span class="skill__lvl"><i class="lvl" data-l="4" aria-hidden="true"></i>Engineering &amp; quality</span></li>
+              <li class="skill" data-level="4"><span>3D modeling and rendering</span><span class="skill__lvl"><i class="lvl" data-l="4" aria-hidden="true"></i>Engineering &amp; quality</span></li>
+              <li class="skill" data-level="4"><span>Quality inspection</span><span class="skill__lvl"><i class="lvl" data-l="4" aria-hidden="true"></i>Engineering &amp; quality</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Professional Skills</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="3"><span>Global stakeholder management</span><span class="skill__lvl"><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span></li>
+              <li class="skill" data-level="3"><span>Cross-functional coordination</span><span class="skill__lvl"><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span></li>
+              <li class="skill" data-level="3"><span>Subject-matter expert alignment</span><span class="skill__lvl"><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>Content / Documentation</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="2"><span>Technical writing and documentation</span><span class="skill__lvl"><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span></li>
+              <li class="skill" data-level="2"><span>Instructional design and eLearning</span><span class="skill__lvl"><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span></li>
+              <li class="skill" data-level="2"><span>SOPs and work instructions</span><span class="skill__lvl"><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span>Training / Learning</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="2"><span>Presentation development</span><span class="skill__lvl"><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span></li>
+              <li class="skill" data-level="2"><span>Brand governance</span><span class="skill__lvl"><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span></li>
+              <li class="skill" data-level="2"><span>Technical learning content</span><span class="skill__lvl"><i class="lvl" data-l="2" aria-hidden="true"></i>Content &amp; learning</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>Generative AI</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="1"><span>Generative AI and prompt engineering</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+              <li class="skill" data-level="1"><span>AI agent design</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+              <li class="skill" data-level="1"><span>Workflow automation</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>Software &amp; Tools</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="1"><span>Adobe Photoshop, Illustrator and InDesign</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+              <li class="skill" data-level="1"><span>Adobe Premiere Pro and After Effects</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+              <li class="skill" data-level="1"><span>Figma, SOLIDWORKS and Siemens NX/UG NX</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>Communication</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="3"><span>Marketing/Communications collaboration</span><span class="skill__lvl"><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span></li>
+              <li class="skill" data-level="3"><span>Technical accuracy review</span><span class="skill__lvl"><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span></li>
+              <li class="skill" data-level="3"><span>Cross-functional communication</span><span class="skill__lvl"><i class="lvl" data-l="3" aria-hidden="true"></i>Collaboration</span></li>
+            </ul>
+          </article>
+          <article class="skill-group card spotlight" data-reveal>
+            <h3 class="skill-group__title"><span class="skill-group__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>AI-Assisted Production</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="1"><span>AI-assisted web development</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+              <li class="skill" data-level="1"><span>AI-assisted image and video generation</span><span class="skill__lvl"><i class="lvl" data-l="1" aria-hidden="true"></i>AI &amp; digital tools</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= PROJECTS / KEY WORK ========================= -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">07</span>Selected Work</p>
+          <h2 class="section-title" id="projects-title">Projects &amp; <span class="text-gradient">technical work</span></h2>
+          <p class="section-lead">Independent projects and engineering work described in my resume.</p>
+        </header>
+
+        <!-- Selected projects and technical exposure -->
+        <div class="projects" data-stagger>
+          <article class="project card spotlight" data-reveal>
+            <div class="media project__thumb project__thumb--1">
+              <span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span class="media__label">Project Image</span></span>
+              <!-- <img src="assets/project-images/project-1.jpg" alt="[Describe project 1 image]" width="640" height="360" loading="lazy"> -->
+              <span class="project__num" aria-hidden="true">01</span>
+            </div>
+            <div class="project__body">
+              <h3 class="project__name">Nutrition &amp; Habit Tracker</h3>
+              <p class="project__desc">Designed and built a functional web app for monitoring daily protein and calorie intake.</p>
+              <dl class="project__facts">
+                <div><dt>My role</dt><dd>Independent designer and developer</dd></div>
+                <div><dt>Tools</dt><dd>AI-assisted web development</dd></div>
+                <div><dt>Outcome</dt><dd>Functional nutrition and habit tracker</dd></div>
+              </dl>
+              <ul class="chips chips--sm"><li class="chip">Web app</li><li class="chip">Nutrition tracking</li><li class="chip">Habit tracking</li></ul>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="#">Project link not provided</a>
+                <a class="btn btn--link btn--sm" href="#">Project details<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card spotlight" data-reveal>
+            <div class="media project__thumb project__thumb--2">
+              <span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span class="media__label">Project Image</span></span>
+              <!-- <img src="assets/project-images/project-2.jpg" alt="[Describe project 2 image]" width="640" height="360" loading="lazy"> -->
+              <span class="project__num" aria-hidden="true">02</span>
+            </div>
+            <div class="project__body">
+              <h3 class="project__name">Clothing &amp; Branding Website</h3>
+              <p class="project__desc">Designed and developed a functional e-commerce and branding website using AI-assisted development and visual-design workflows.</p>
+              <dl class="project__facts">
+                <div><dt>My role</dt><dd>Independent designer and developer</dd></div>
+                <div><dt>Tools</dt><dd>AI-assisted development and visual design</dd></div>
+                <div><dt>Outcome</dt><dd>Functional e-commerce and branding website</dd></div>
+              </dl>
+              <ul class="chips chips--sm"><li class="chip">E-commerce</li><li class="chip">Branding</li></ul>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="#">Project link not provided</a>
+                <a class="btn btn--link btn--sm" href="#">Project details<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card spotlight" data-reveal>
+            <div class="media project__thumb project__thumb--3">
+              <span class="media__ph"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span class="media__label">Project Image</span></span>
+              <!-- <img src="assets/project-images/project-3.jpg" alt="[Describe project 3 image]" width="640" height="360" loading="lazy"> -->
+              <span class="project__num" aria-hidden="true">03</span>
+            </div>
+            <div class="project__body">
+              <h3 class="project__name">CAD Assemblies &amp; Engineering Visuals</h3>
+              <p class="project__desc">Built 100+ CAD assemblies through independent projects and created presentations, illustrations, animations and 3D renderings to explain engineering products.</p>
+              <dl class="project__facts">
+                <div><dt>My role</dt><dd>Independent CAD designer</dd></div>
+                <div><dt>Tools</dt><dd>SOLIDWORKS and Siemens NX/UG NX</dd></div>
+                <div><dt>Outcome</dt><dd>100+ assemblies and technical visual assets</dd></div>
+              </dl>
+              <ul class="chips chips--sm"><li class="chip">3D modeling</li><li class="chip">Rendering</li><li class="chip">Technical visuals</li></ul>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="#">Portfolio link not provided</a>
+                <a class="btn btn--link btn--sm" href="#">Portfolio details<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ACHIEVEMENTS ============================ -->
+    <section class="section section--tint" id="achievements" aria-labelledby="ach-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">08</span>Achievements</p>
+          <h2 class="section-title" id="ach-title">Highlights &amp; <span class="text-gradient">recognition</span></h2>
+          <p class="section-lead">Moments and contributions I'm proud of.</p>
+        </header>
+
+        <!-- REPLACE: achievements -->
+        <div class="achievements" data-stagger>
+          <article class="ach card spotlight ach--award" data-reveal>
+            <span class="ach__icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+            <p class="ach__type">Award</p>
+            <h3 class="ach__title">Kudos Award</h3>
+            <p>Recognized for high-accuracy animations and visual assets supporting Horizontal Grinding Mills learning modules at Metso.</p>
+            <p class="ach__year">Metso</p>
+          </article>
+          <article class="ach card spotlight ach--recog" data-reveal>
+            <span class="ach__icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <p class="ach__type">Recognition</p>
+            <h3 class="ach__title">Gold Award nomination</h3>
+            <p>Nominated for visual design and video content that simplified technical concepts.</p>
+            <p class="ach__year">Metso</p>
+          </article>
+          <article class="ach card spotlight ach--mile" data-reveal>
+            <span class="ach__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <p class="ach__type">Milestone</p>
+            <h3 class="ach__title">AI-generated visual review</h3>
+            <p>Recognized for AI-generated visual content quality and selected to review peers' outputs before approval.</p>
+            <p class="ach__year">Generative AI</p>
+          </article>
+          <article class="ach card spotlight ach--contrib" data-reveal>
+            <span class="ach__icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+            <p class="ach__type">Contribution</p>
+            <h3 class="ach__title">AI knowledge sharing</h3>
+            <p>Facilitated an AI-focused session for a global internal team to build practical understanding of applied AI.</p>
+            <p class="ach__year">Metso</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== CAREER JOURNEY ========================== -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">09</span>Career Journey</p>
+          <h2 class="section-title" id="journey-title">From foundation to <span class="text-gradient">future</span></h2>
+          <p class="section-lead">Select a stage to explore it.</p>
+        </header>
+
+        <div class="journey" data-reveal>
+          <div class="journey__track" role="tablist" aria-label="Career journey stages">
+            <span class="journey__line" aria-hidden="true"><i></i></span>
+            <button class="journey__step is-active" type="button" role="tab" id="jt-1" aria-controls="jp-1" aria-selected="true">
+              <span class="journey__dot"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span><span class="journey__label">Education</span>
+            </button>
+            <button class="journey__step" type="button" role="tab" id="jt-2" aria-controls="jp-2" aria-selected="false" tabindex="-1">
+              <span class="journey__dot"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="journey__label">Early Career</span>
+            </button>
+            <button class="journey__step" type="button" role="tab" id="jt-3" aria-controls="jp-3" aria-selected="false" tabindex="-1">
+              <span class="journey__dot"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="journey__label">Professional Experience</span>
+            </button>
+            <button class="journey__step" type="button" role="tab" id="jt-4" aria-controls="jp-4" aria-selected="false" tabindex="-1">
+              <span class="journey__dot"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="journey__label">Current Role</span>
+            </button>
+            <button class="journey__step" type="button" role="tab" id="jt-5" aria-controls="jp-5" aria-selected="false" tabindex="-1">
+              <span class="journey__dot"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="journey__label">Future Direction</span>
+            </button>
+          </div>
+
+          <!-- REPLACE: journey stage content -->
+          <div class="journey__panels">
+            <div class="journey__panel card" role="tabpanel" id="jp-1" aria-labelledby="jt-1">
+              <p class="journey__when">Diploma completed 2020 · BBA in progress</p>
+              <h3>Education</h3>
+              <p>Studied Mechanical Engineering at Government Polytechnic Hamirpur and is currently pursuing a BBA at Shoolini University.</p>
+            </div>
+            <div class="journey__panel card" role="tabpanel" id="jp-2" aria-labelledby="jt-2">
+              <p class="journey__when">2020 – 2023</p>
+              <h3>Early Career</h3>
+              <p>Worked as a Junior Inspector at Suzuki Motorcycle India, performing quality inspections and creating SOPs, work instructions and training materials.</p>
+            </div>
+            <div class="journey__panel card" role="tabpanel" id="jp-3" aria-labelledby="jt-3">
+              <p class="journey__when">2023 – 2024</p>
+              <h3>Professional Experience</h3>
+              <p>Developed automotive technical and product training content for five manufacturers and validated information through dealership visits and vehicle test drives.</p>
+            </div>
+            <div class="journey__panel card" role="tabpanel" id="jp-4" aria-labelledby="jt-4">
+              <p class="journey__when">2025 – Present</p>
+              <h3>Current Role</h3>
+              <p>Creates Metso Academy learning content, product presentations and documentation, applying AI-assisted workflows and collaborating with global experts.</p>
+            </div>
+            <div class="journey__panel card" role="tabpanel" id="jp-5" aria-labelledby="jt-5">
+              <p class="journey__when">Next</p>
+              <h3>Future Direction</h3>
+              <p>Continue developing clear, technically accurate learning content with generative AI and stronger business and stakeholder communication skills.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERESTS + TOOLS (two-column band) ================= -->
+    <section class="section section--tint" id="interests" aria-labelledby="interests-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">10</span>Interests</p>
+          <h2 class="section-title" id="interests-title">What keeps me <span class="text-gradient">curious</span></h2>
+        </header>
+        <!-- REPLACE / remove interests freely -->
+        <ul class="interests" data-stagger>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>Technology</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Learning &amp; Development</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Technical Content</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-cog"/></svg>Mechanical Engineering</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Business</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>Design</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Continuous Learning</li>
+          <li class="interest" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Generative AI</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">11</span>Tools I Use</p>
+          <h2 class="section-title" id="tools-title">My everyday <span class="text-gradient">toolkit</span></h2>
+          <p class="section-lead">Tools and platforms listed in my resume.</p>
+        </header>
+
+        <ul class="tools" data-stagger>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T1</span>
+              <!-- <img src="assets/icons/tool-1.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Adobe Photoshop</span><span class="tool__cat">Design</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T2</span>
+              <!-- <img src="assets/icons/tool-2.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Adobe Illustrator</span><span class="tool__cat">Design</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T3</span>
+              <!-- <img src="assets/icons/tool-3.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Adobe InDesign</span><span class="tool__cat">Design</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T4</span>
+              <!-- <img src="assets/icons/tool-4.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Adobe Premiere Pro</span><span class="tool__cat">Video editing</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T5</span>
+              <!-- <img src="assets/icons/tool-5.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Adobe After Effects</span><span class="tool__cat">Motion graphics</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T6</span>
+              <!-- <img src="assets/icons/tool-6.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Figma</span><span class="tool__cat">Design</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T7</span>
+              <!-- <img src="assets/icons/tool-7.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">SOLIDWORKS</span><span class="tool__cat">CAD</span>
+          </li>
+          <li class="tool card spotlight" data-reveal>
+            <div class="media media--tool"><span class="media__ph media__ph--initials">T8</span>
+              <!-- <img src="assets/icons/tool-8.svg" alt="" width="44" height="44" loading="lazy"> --></div>
+            <span class="tool__name">Siemens NX / UG NX</span><span class="tool__cat">CAD</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================= CURRENTLY LEARNING ========================= -->
+    <section class="section section--tint" id="learning" aria-labelledby="learning-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">12</span>Learning &amp; Development</p>
+          <h2 class="section-title" id="learning-title">Always <span class="text-gradient">levelling up</span></h2>
+          <p class="section-lead">Current studies and completed professional learning.</p>
+        </header>
+
+        <div class="learning" data-stagger>
+          <article class="learn card spotlight" data-reveal>
+            <div class="learn__head"><h3 class="learn__topic">Bachelor of Business Administration</h3><span class="pill pill--progress">Currently pursuing</span></div>
+            <p class="learn__why"><strong>Focus:</strong> Strengthening business and stakeholder communication skills.</p>
+            <div class="progress" role="progressbar" aria-label="BBA progress not quantified" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--p:0"><span></span></div>
+            <div class="learn__foot"><span>In progress</span><span>Shoolini University</span></div>
+          </article>
+          <article class="learn card spotlight" data-reveal>
+            <div class="learn__head"><h3 class="learn__topic">Generative AI as a Learning Design Partner</h3><span class="pill pill--start">Completed</span></div>
+            <p class="learn__why"><strong>Provider:</strong> University of Michigan · 2026</p>
+            <div class="progress" role="progressbar" aria-label="Generative AI learning design course completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--p:100"><span></span></div>
+            <div class="learn__foot"><span>Completed · 2026</span><span>University of Michigan</span></div>
+          </article>
+          <article class="learn card spotlight" data-reveal>
+            <div class="learn__head"><h3 class="learn__topic">Adobe Graphic Designer: Design that Demands Attention</h3><span class="pill pill--almost">Completed</span></div>
+            <p class="learn__why"><strong>Provider:</strong> Adobe · 2026</p>
+            <div class="progress" role="progressbar" aria-label="Adobe graphic design course completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--p:100"><span></span></div>
+            <div class="learn__foot"><span>Completed · 2026</span><span>Adobe</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= WHAT I VALUE ========================= -->
+    <section class="section" id="values" aria-labelledby="values-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">13</span>Professional Philosophy</p>
+          <h2 class="section-title" id="values-title">What I <span class="text-gradient">value</span></h2>
+        </header>
+        <!-- REPLACE: value descriptions -->
+        <div class="values" data-stagger>
+          <article class="value card spotlight" data-reveal><span class="value__num">01</span><svg class="icon value__icon" aria-hidden="true"><use href="#i-trend"/></svg><h3>Technical Accuracy</h3><p>Keep learning material faithful to source information through careful review with subject-matter experts.</p></article>
+          <article class="value card spotlight" data-reveal><span class="value__num">02</span><svg class="icon value__icon" aria-hidden="true"><use href="#i-message"/></svg><h3>Clear Communication</h3><p>Turn complex engineering and product information into clear, learner-friendly content.</p></article>
+          <article class="value card spotlight" data-reveal><span class="value__num">03</span><svg class="icon value__icon" aria-hidden="true"><use href="#i-user"/></svg><h3>Brand Alignment</h3><p>Maintain consistency with approved brand guidelines across content, visuals and communications.</p></article>
+          <article class="value card spotlight" data-reveal><span class="value__num">04</span><svg class="icon value__icon" aria-hidden="true"><use href="#i-bulb"/></svg><h3>Practical Innovation</h3><p>Use generative AI and prompt engineering to improve production workflows while retaining human review.</p></article>
+          <article class="value card spotlight" data-reveal><span class="value__num">05</span><svg class="icon value__icon" aria-hidden="true"><use href="#i-users"/></svg><h3>Collaboration</h3><p>Work with global subject-matter experts and cross-functional partners to validate content.</p></article>
+          <article class="value card spotlight" data-reveal><span class="value__num">06</span><svg class="icon value__icon" aria-hidden="true"><use href="#i-layers"/></svg><h3>Structured Content</h3><p>Create organized training materials, SOPs and work instructions that support consistent use.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== LANGUAGES + ADDITIONAL INFORMATION ============== -->
+    <section class="section section--tint" id="languages" aria-labelledby="lang-title">
+      <div class="container split">
+        <div>
+          <header class="section-head section-head--left" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__num">14</span>Education &amp; Qualifications</p>
+            <h2 class="section-title" id="lang-title">Academic <span class="text-gradient">background</span></h2>
+          </header>
+          <ul class="langs card" data-reveal>
+            <li class="lang"><span class="lang__name">BBA</span><span class="lang__dots" data-l="3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lang__lvl">Currently pursuing · Shoolini University</span></li>
+            <li class="lang"><span class="lang__name">Diploma in Mechanical Engineering</span><span class="lang__dots" data-l="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lang__lvl">Completed 2020 · Government Polytechnic Hamirpur</span></li>
+            <li class="lang"><span class="lang__name">Senior Secondary (10+2), Non-Medical (PCM)</span><span class="lang__dots" data-l="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="lang__lvl">Completed 2017 · Government Senior Secondary School, Janjehli, Mandi</span></li>
+          </ul>
+        </div>
+
+        <div id="additional" aria-labelledby="add-title">
+          <header class="section-head section-head--left" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__num">15</span>Additional Information</p>
+            <h2 class="section-title" id="add-title">Beyond the <span class="text-gradient">day job</span></h2>
+          </header>
+          <div class="extras" data-stagger>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>AI Agent Design</h3><p>Designed functional AI agents to automate repetitive work and reduce manual workload.</p></article>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Global Collaboration</h3><p>Partnered with global subject-matter experts and cross-functional teams.</p></article>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Learning Content</h3><p>Created technical learning content and documentation for Metso Academy.</p></article>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Professional Certifications</h3><p>Generative AI as a Learning Design Partner — University of Michigan, 2026; Adobe Graphic Designer — Adobe, 2026.</p></article>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>Visual Production</h3><p>Produced animations, illustrations, presentations, video content and 3D renderings.</p></article>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>Recognition</h3><p>Kudos Award recipient and Gold Award nominee for visual assets and content.</p></article>
+            <article class="extra card" data-reveal><h3><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Independent Projects</h3><p>Built a nutrition and habit tracker and a clothing and branding website.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESUME & PROFESSIONAL LINKS ===================== -->
+    <section class="section" id="links" aria-labelledby="links-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">16</span>Resume &amp; Links</p>
+          <h2 class="section-title" id="links-title">Everything in <span class="text-gradient">one place</span></h2>
+        </header>
+        <!-- REPLACE: links -->
+        <div class="links" data-stagger>
+          <a class="link-card card spotlight link-card--primary" href="assets/resume.pdf" download data-reveal>
+            <span class="link-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+            <span class="link-card__text"><strong>Download Resume</strong><small>PDF · assets/resume.pdf</small></span>
+            <svg class="icon link-card__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="link-card card spotlight" href="https://www.linkedin.com/in/e07chetan" target="_blank" rel="noopener noreferrer" data-reveal>
+            <span class="link-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+            <span class="link-card__text"><strong>LinkedIn</strong><small>linkedin.com/in/e07chetan</small></span>
+            <svg class="icon link-card__arrow" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+          <a class="link-card card spotlight" href="mailto:e07.chetan@gmail.com" data-reveal>
+            <span class="link-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="link-card__text"><strong>Email</strong><small>e07.chetan@gmail.com</small></span>
+            <svg class="icon link-card__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="link-card card spotlight" href="#" target="_blank" rel="noopener noreferrer" data-reveal>
+            <span class="link-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span>
+            <span class="link-card__text"><strong>Portfolio</strong><small>Presentation, 3D design and independent projects · links not included in resume</small></span>
+            <svg class="icon link-card__arrow" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">17</span>FAQ</p>
+          <h2 class="section-title" id="faq-title">Questions That Might <span class="text-gradient">Come to Your Mind</span></h2>
+          <button class="btn btn--link btn--sm faq__all" type="button" aria-pressed="false">Expand all</button>
+        </header>
+
+        <!-- REPLACE: answers. Multiple items can be open at once (easier to compare answers). -->
+        <div class="faq" data-reveal>
+          <div class="faq__item">
+            <h3 class="faq__q"><button class="faq__trigger" type="button" id="fq-1" aria-expanded="false" aria-controls="fa-1"><span class="faq__num">01</span><span class="faq__text">What am I doing now?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel" id="fa-1" role="region" aria-labelledby="fq-1"><div class="faq__inner"><p>I create technical learning content, product presentations and structured documentation for Metso Academy. I collaborate with global subject-matter experts and use generative AI to support content and visual workflows, with human review for accuracy and brand compliance.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q"><button class="faq__trigger" type="button" id="fq-2" aria-expanded="false" aria-controls="fa-2"><span class="faq__num">02</span><span class="faq__text">What are my professional interests?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel" id="fa-2" role="region" aria-labelledby="fq-2"><div class="faq__inner"><p>My work centers on technical writing, instructional design, eLearning, AI-assisted content production, visual design and engineering communication.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q"><button class="faq__trigger" type="button" id="fq-3" aria-expanded="false" aria-controls="fa-3"><span class="faq__num">03</span><span class="faq__text">What am I looking for in the future?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel" id="fa-3" role="region" aria-labelledby="fq-3"><div class="faq__inner"><p>I am continuing to build experience at the intersection of technical content, learning design, generative AI and business communication.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q"><button class="faq__trigger" type="button" id="fq-4" aria-expanded="false" aria-controls="fa-4"><span class="faq__num">04</span><span class="faq__text">Why did I choose BBA after completing a Diploma in Mechanical Engineering?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel" id="fa-4" role="region" aria-labelledby="fq-4"><div class="faq__inner"><p>I am currently pursuing a BBA to strengthen my business and stakeholder communication skills alongside my mechanical engineering foundation.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q"><button class="faq__trigger" type="button" id="fq-5" aria-expanded="false" aria-controls="fa-5"><span class="faq__num">05</span><span class="faq__text">What motivates me professionally?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel" id="fa-5" role="region" aria-labelledby="fq-5"><div class="faq__inner"><p>I enjoy translating complex engineering and product information into clear, accurate and visually engaging learning material.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q"><button class="faq__trigger" type="button" id="fq-6" aria-expanded="false" aria-controls="fa-6"><span class="faq__num">06</span><span class="faq__text">How has my multidisciplinary background helped my career?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__panel" id="fa-6" role="region" aria-labelledby="fq-6"><div class="faq__inner"><p>My mechanical engineering background helps me interpret products and assemblies, while content and communication experience helps me explain them to learners and stakeholders.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== LET'S CONNECT ========================== -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="connect" data-reveal>
+          <span class="connect__ring" aria-hidden="true"></span>
+          <span class="connect__dots" aria-hidden="true"></span>
+          <div class="connect__copy">
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">18</span>Contact</p>
+            <h2 class="connect__title" id="contact-title">Let's Connect</h2>
+            <p class="connect__msg">Thank you for taking the time to explore my work. Whether you have an opportunity,
+              a project or simply want to exchange ideas about technical content, learning design or applied AI, I'd be glad to hear from you.</p>
+          </div>
+
+          <ul class="connect__list">
+            <li>
+              <span class="connect__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span><small>Email</small><a href="mailto:e07.chetan@gmail.com" id="contact-email">e07.chetan@gmail.com</a></span>
+              <button class="copy-btn" type="button" data-copy="e07.chetan@gmail.com" aria-label="Copy email address">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </li>
+            <li>
+              <span class="connect__icon"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+              <span><small>LinkedIn</small><a href="https://www.linkedin.com/in/e07chetan" target="_blank" rel="noopener noreferrer">linkedin.com/in/e07chetan</a></span>
+            </li>
+            <li>
+              <span class="connect__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <span><small>Location</small><span>Mandi, Himachal Pradesh, India</span></span>
+            </li>
+            <li>
+              <span class="connect__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+              <span><small>Resume</small><a href="assets/resume.pdf" download>Download PDF</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Chetan Sharma · Mandi, Himachal Pradesh, India</p>
+      <p class="footer__links"><a href="#home">Back to top</a><a href="assets/resume.pdf" download>Resume</a><a href="#contact">Contact</a></p>
+    </div>
+  </footer>
+
+  <!-- Back to top (ring shows scroll progress) -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/></svg>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <!-- Toast (used for placeholder links and copy confirmation) -->
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
