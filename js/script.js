@@ -154,21 +154,51 @@
       if (!items.length) return;
 
       let current = null;
+      let requested = null;
+      let settleTimer;
+      const activate = (item) => {
+        if (item === current) return;
+        items.forEach(({ link }) => { link.classList.remove('is-active'); link.removeAttribute('aria-current'); });
+        item.link.classList.add('is-active');
+        item.link.setAttribute('aria-current', 'location');
+        current = item;
+      };
+      const finishNavigation = () => {
+        clearTimeout(settleTimer);
+        requested = null;
+        update(window.scrollY);
+      };
       const update = (y) => {
         const offset = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 72) + 80;
+        if (requested) {
+          if (requested.section.getBoundingClientRect().top <= offset) requested = null;
+          else {
+            activate(requested);
+            return;
+          }
+        }
         let active = items[0];
         items.forEach((item) => {
           if (item.section.getBoundingClientRect().top + y - offset <= y) active = item;
         });
         // At the very bottom, activate the last link (Contact)
         if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) active = items[items.length - 1];
-        if (active !== current) {
-          items.forEach(({ link }) => { link.classList.remove('is-active'); link.removeAttribute('aria-current'); });
-          active.link.classList.add('is-active');
-          active.link.setAttribute('aria-current', 'location');
-          current = active;
-        }
+        activate(active);
       };
+      links.forEach((link) => {
+        link.addEventListener('click', () => {
+          requested = items.find((item) => item.link === link);
+          if (!requested) return;
+          activate(requested);
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(finishNavigation, 2000);
+        });
+      });
+      window.addEventListener('scroll', () => {
+        if (!requested) return;
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(finishNavigation, 180);
+      }, { passive: true });
       onScroll(update);
       update(window.scrollY);
     }
@@ -382,11 +412,12 @@
       const toggle = $('#cert-toggle');
       if (!buttons.length || !cards.length) return;
 
+      const itemCount = cards.length;
       let expanded = false;
       const syncToggle = () => {
         if (!toggle) return;
         toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.textContent = expanded ? 'Show featured selection' : 'View all 16 certifications';
+        toggle.textContent = expanded ? 'Show featured selection' : `View all ${itemCount} items`;
       };
       const applyFilter = (filter) => {
         let shown = 0;
@@ -403,8 +434,8 @@
         });
         if (status) {
           status.textContent = expanded
-            ? `Showing ${shown} matching certification and knowledge-sharing cards.`
-            : `Showing ${shown} featured cards. View all 16 certifications to see the full list.`;
+            ? `Showing ${shown} matching certification and knowledge-sharing items.`
+            : `Showing ${shown} featured items. View all ${itemCount} items to see the full list.`;
         }
       };
 
@@ -433,7 +464,7 @@
 
   /* ---------------------------- Skill filter ---------------------------- */
   const SkillFilter = {
-    labels: { all: 'all levels', 1: 'Learning', 2: 'Working Knowledge', 3: 'Proficient', 4: 'Advanced' },
+    labels: { all: 'all levels', 1: 'Foundation', 2: 'Developing', 3: 'Proficient', 4: 'Advanced' },
     init() {
       const grid = $('#skills-grid');
       const buttons = $$('[data-level-filter]');
