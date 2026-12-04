@@ -13,6 +13,7 @@
    • Reveal      – scroll-reveal with stagger (IntersectionObserver)
    • Counters    – animated numbers 0 → target
    • Faq         – accessible accordion (multiple open, arrow-key support)
+   • CertDetails – certification detail switch
    • CertFilter  – certification category filters
    • SkillFilter – highlight skills by proficiency
    • Journey     – career-journey tabs (arrow keys supported)
@@ -409,56 +410,210 @@
       const buttons = $$('[data-filter]');
       const cards = $$('#cert-grid [data-category]');
       const status = $('#cert-status');
-      const toggle = $('#cert-toggle');
       if (!buttons.length || !cards.length) return;
 
-      const itemCount = cards.length;
-      let expanded = false;
-      const syncToggle = () => {
-        if (!toggle) return;
-        toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.textContent = expanded ? 'Show featured selection' : `View all ${itemCount} items`;
-      };
       const applyFilter = (filter) => {
         let shown = 0;
         cards.forEach((card) => {
           const matches = filter === 'all' || card.dataset.category === filter;
-          const isCollapsedExtra = card.hasAttribute('data-expanded-only') && !expanded;
           card.classList.remove('is-entering');
-          card.hidden = !matches || isCollapsedExtra;
+          card.hidden = !matches;
           if (!card.hidden) {
             shown += 1;
             card.classList.add('is-visible');
             if (!reducedMotion()) { void card.offsetWidth; card.classList.add('is-entering'); }
           }
         });
-        if (status) {
-          status.textContent = expanded
-            ? `Showing ${shown} matching certification and knowledge-sharing items.`
-            : `Showing ${shown} featured items. View all ${itemCount} items to see the full list.`;
-        }
+        if (status) status.textContent = `Showing ${shown} matching certification and knowledge-sharing items.`;
       };
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.dataset.filter;
           buttons.forEach((b) => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
-          if (filter !== 'all') expanded = true;
-          syncToggle();
           applyFilter(filter);
         });
       });
+    }
+  };
 
-      if (toggle) {
-        toggle.addEventListener('click', () => {
-          expanded = !expanded;
-          syncToggle();
-          const activeFilter = buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
-          applyFilter(activeFilter ? activeFilter.dataset.filter : 'all');
+  /* ------------------------ Certification details ------------------------ */
+  const CertDetails = {
+    init() {
+      const toggle = $('#cert-details-toggle');
+      const grid = $('#cert-grid');
+      if (!toggle || !grid) return;
+
+      const cards = $$('.cert', grid);
+      const cardDetails = cards.map((card, index) => {
+        const detailElements = [
+          $('.cert__meta', card),
+          $('ul.chips', card),
+          $('.cert__link', card)
+        ].filter(Boolean);
+        if (!detailElements.length) return null;
+
+        const details = document.createElement('div');
+        details.className = 'cert__details';
+        details.id = `cert-details-${index + 1}`;
+        card.insertBefore(details, detailElements[0]);
+        detailElements.forEach((element) => details.append(element));
+
+        const button = document.createElement('button');
+        button.className = 'cert__details-toggle';
+        button.type = 'button';
+        button.setAttribute('aria-controls', details.id);
+        button.setAttribute('aria-expanded', 'false');
+        const label = document.createElement('span');
+        label.textContent = 'See details';
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.classList.add('icon');
+        icon.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#i-chevron');
+        icon.append(use);
+        button.append(label, icon);
+        card.insertBefore(button, details);
+        card.dataset.detailsExpanded = 'false';
+        return { card, details, button, label };
+      }).filter(Boolean);
+
+      const syncCardButton = (item, expanded) => {
+        item.card.dataset.detailsExpanded = String(expanded);
+        item.button.setAttribute('aria-expanded', String(expanded));
+        item.label.textContent = expanded ? 'Show less' : 'See details';
+      };
+      const animateCardHeights = (items, previousHeights, duration) => items
+        .map((card, index) => {
+          if (card.hidden || !card.getClientRects().length) return null;
+          const nextHeight = card.getBoundingClientRect().height;
+          if (Math.abs(previousHeights[index] - nextHeight) < 1) return null;
+          return card.animate(
+            [{ height: `${previousHeights[index]}px` }, { height: `${nextHeight}px` }],
+            { duration, easing: 'ease-in-out' }
+          );
+        })
+        .filter(Boolean);
+      const animateDetails = (elements, keyframes, duration, fill) => elements
+        .filter((element) => duration > 0)
+        .map((element) => element.animate(keyframes, { duration, easing: 'ease-out', fill }));
+      const captureHeaderPositions = (targetCards) => targetCards
+        .filter((card) => !card.hidden)
+        .flatMap((card) => $$('.cert__top > .media, .cert__name, .cert__issuer', card))
+        .filter((element) => element.getClientRects().length)
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { element, left: rect.left, top: rect.top };
         });
-      }
+      const animateHeaderShifts = (positions, duration) => positions
+        .map(({ element, left, top }) => {
+          const rect = element.getBoundingClientRect();
+          const x = left - rect.left;
+          const y = top - rect.top;
+          if (duration === 0 || (Math.abs(x) < 1 && Math.abs(y) < 1)) return null;
+          return element.animate(
+            [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'translate(0, 0)' }],
+            { duration, easing: 'cubic-bezier(.22,.61,.36,1)' }
+          );
+        })
+        .filter(Boolean);
+      const waitForAnimations = (animations) => Promise.all(animations.map((animation) => animation.finished));
+      const setButtonsDisabled = (disabled) => cardDetails.forEach((item) => { item.button.disabled = disabled; });
 
-      syncToggle();
+      toggle.addEventListener('change', async () => {
+        const showDetails = toggle.checked;
+        const previousHeights = cards.map((card) => card.getBoundingClientRect().height);
+        const contentDuration = reducedMotion() ? 0 : 180;
+        const cardDuration = reducedMotion() ? 0 : 420;
+        toggle.disabled = true;
+        setButtonsDisabled(true);
+
+        if (showDetails) {
+          const previouslyExpanded = new Set(cardDetails
+            .filter((item) => grid.dataset.detailView === 'on' || item.card.dataset.detailsExpanded === 'true')
+            .map((item) => item.card));
+          const headerPositions = captureHeaderPositions(cards);
+          grid.dataset.detailView = 'on';
+          cardDetails.forEach((item) => syncCardButton(item, true));
+          const newlyVisible = cardDetails
+            .filter((item) => !item.card.hidden && !previouslyExpanded.has(item.card))
+            .flatMap((item) => [item.details, $('.cert__cat', item.card)].filter(Boolean));
+          const contentAnimations = animateDetails(
+            newlyVisible,
+            [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            contentDuration,
+            'none'
+          );
+          const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
+          const cardAnimations = animateCardHeights(cards, previousHeights, cardDuration);
+          await waitForAnimations([...contentAnimations, ...headerAnimations, ...cardAnimations]);
+        } else {
+          const visibleDetails = cardDetails
+            .filter((item) => !item.card.hidden)
+            .flatMap((item) => [item.details, $('.cert__cat', item.card)].filter(Boolean));
+          const contentAnimations = animateDetails(
+            visibleDetails,
+            [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
+            contentDuration,
+            'forwards'
+          );
+          await waitForAnimations(contentAnimations);
+          const headerPositions = captureHeaderPositions(cards);
+          cardDetails.forEach((item) => syncCardButton(item, false));
+          grid.dataset.detailView = 'off';
+          contentAnimations.forEach((animation) => animation.cancel());
+          const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
+          const cardAnimations = animateCardHeights(cards, previousHeights, cardDuration);
+          await waitForAnimations([...headerAnimations, ...cardAnimations]);
+        }
+
+        setButtonsDisabled(false);
+        toggle.disabled = false;
+      });
+
+      cardDetails.forEach((item) => {
+        item.button.addEventListener('click', async () => {
+          const showDetails = item.card.dataset.detailsExpanded !== 'true';
+          const previousHeight = item.card.getBoundingClientRect().height;
+          const contentDuration = reducedMotion() ? 0 : 180;
+          const cardDuration = reducedMotion() ? 0 : 420;
+          toggle.disabled = true;
+          setButtonsDisabled(true);
+
+          if (showDetails) {
+            const headerPositions = captureHeaderPositions([item.card]);
+            syncCardButton(item, true);
+            const contentAnimations = animateDetails(
+              [item.details, $('.cert__cat', item.card)].filter(Boolean),
+              [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+              contentDuration,
+              'none'
+            );
+            const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
+            const cardAnimations = animateCardHeights([item.card], [previousHeight], cardDuration);
+            await waitForAnimations([...contentAnimations, ...headerAnimations, ...cardAnimations]);
+          } else {
+            const contentAnimations = animateDetails(
+              [item.details, $('.cert__cat', item.card)].filter(Boolean),
+              [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
+              contentDuration,
+              'forwards'
+            );
+            await waitForAnimations(contentAnimations);
+            const headerPositions = captureHeaderPositions([item.card]);
+            syncCardButton(item, false);
+            contentAnimations.forEach((animation) => animation.cancel());
+            const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
+            const cardAnimations = animateCardHeights([item.card], [previousHeight], cardDuration);
+            await waitForAnimations([...headerAnimations, ...cardAnimations]);
+          }
+
+          setButtonsDisabled(false);
+          toggle.disabled = false;
+        });
+      });
+
+      grid.dataset.detailView = toggle.checked ? 'on' : 'off';
     }
   };
 
@@ -662,7 +817,7 @@
     // Score must run before Counters so the counter animates the calculated value
     [
       ['Header', Header], ['Nav', Nav], ['ScrollSpy', ScrollSpy], ['Score', Score],
-      ['Reveal', Reveal], ['Counters', Counters], ['Faq', Faq], ['CertFilter', CertFilter],
+      ['Reveal', Reveal], ['Counters', Counters], ['Faq', Faq], ['CertDetails', CertDetails], ['CertFilter', CertFilter],
       ['SkillFilter', SkillFilter], ['Journey', Journey], ['BackToTop', BackToTop],
       ['Spotlight', Spotlight], ['Parallax', Parallax], ['Utilities', Utilities]
     ].forEach(([name, mod]) => safeInit(name, mod));
