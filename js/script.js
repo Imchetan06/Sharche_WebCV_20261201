@@ -13,10 +13,9 @@
    • Reveal      – scroll-reveal with stagger (IntersectionObserver)
    • Counters    – animated numbers 0 → target
    • Faq         – accessible accordion (multiple open, arrow-key support)
-   • CertDetails – certification detail switch
+   • CardDetails – responsive details for Certifications and Career Journey
    • CertFilter  – certification category filters
    • SkillFilter – highlight skills by proficiency
-   • Journey     – career-journey tabs (arrow keys supported)
    • BackToTop   – button + progress ring
    • Spotlight   – cursor-following glow on cards
    • Parallax    – subtle hero parallax
@@ -437,183 +436,77 @@
     }
   };
 
-  /* ------------------------ Certification details ------------------------ */
-  const CertDetails = {
+  /* ---------------------- Responsive card details ---------------------- */
+  const CardDetails = {
     init() {
-      const toggle = $('#cert-details-toggle');
-      const grid = $('#cert-grid');
-      if (!toggle || !grid) return;
+      const compactWindow = window.matchMedia('(max-width: 960px)');
+      this.setup({
+        control: '#cert-view', cards: '.cert', details: '.cert__meta, ul.chips, .cert__link', moreLabel: 'See details'
+      }, compactWindow);
+      this.setup({
+        control: '#journey-view', cards: '.journey__card', details: '.journey__description', moreLabel: 'See more'
+      }, compactWindow);
+    },
 
-      const cards = $$('.cert', grid);
-      const cardDetails = cards.map((card, index) => {
-        const detailElements = [
-          $('.cert__meta', card),
-          $('ul.chips', card),
-          $('.cert__link', card)
-        ].filter(Boolean);
-        if (!detailElements.length) return null;
+    setup(group, compactWindow) {
+      const control = $(group.control);
+      if (!control) return;
+      const detailed = $('input[value="detailed"]', control);
+      const grid = document.getElementById(detailed.getAttribute('aria-controls'));
+      if (!grid) return;
 
+      const items = $$(group.cards, grid).flatMap((card, index) => {
+        const content = $$(group.details, card);
+        if (!content.length) return [];
         const details = document.createElement('div');
-        details.className = 'cert__details';
-        details.id = `cert-details-${index + 1}`;
-        card.insertBefore(details, detailElements[0]);
-        detailElements.forEach((element) => details.append(element));
+        details.className = 'card-details';
+        details.id = `${grid.id}-details-${index + 1}`;
+        card.insertBefore(details, content[0]);
+        details.append(...content);
 
-        const button = document.createElement('button');
-        button.className = 'cert__details-toggle';
-        button.type = 'button';
-        button.setAttribute('aria-controls', details.id);
-        button.setAttribute('aria-expanded', 'false');
         const label = document.createElement('span');
-        label.textContent = 'See details';
         const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         icon.classList.add('icon');
         icon.setAttribute('aria-hidden', 'true');
         const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
         use.setAttribute('href', '#i-chevron');
         icon.append(use);
+
+        const button = document.createElement('button');
+        button.className = 'card-details-toggle';
+        button.type = 'button';
+        button.setAttribute('aria-controls', details.id);
         button.append(label, icon);
         card.insertBefore(button, details);
-        card.dataset.detailsExpanded = 'false';
-        return { card, details, button, label };
-      }).filter(Boolean);
+        return [{ card, details, button, label, title: $('h3', card).textContent, expanded: false }];
+      });
 
-      const syncCardButton = (item, expanded) => {
-        item.card.dataset.detailsExpanded = String(expanded);
-        item.button.setAttribute('aria-expanded', String(expanded));
-        item.label.textContent = expanded ? 'Show less' : 'See details';
+      const updateCard = (item) => {
+        const isCompactWindow = compactWindow.matches;
+        const showDetails = isCompactWindow ? item.expanded : detailed.checked;
+        const label = showDetails ? 'Show less' : group.moreLabel;
+        item.card.dataset.detailsExpanded = String(showDetails);
+        item.details.hidden = !showDetails;
+        item.button.hidden = !isCompactWindow;
+        item.button.setAttribute('aria-expanded', String(showDetails));
+        item.button.setAttribute('aria-label', `${label} for ${item.title}`);
+        item.label.textContent = label;
       };
-      const animateCardHeights = (items, previousHeights, duration) => items
-        .map((card, index) => {
-          if (card.hidden || !card.getClientRects().length) return null;
-          const nextHeight = card.getBoundingClientRect().height;
-          if (Math.abs(previousHeights[index] - nextHeight) < 1) return null;
-          return card.animate(
-            [{ height: `${previousHeights[index]}px` }, { height: `${nextHeight}px` }],
-            { duration, easing: 'ease-in-out' }
-          );
-        })
-        .filter(Boolean);
-      const animateDetails = (elements, keyframes, duration, fill) => elements
-        .filter((element) => duration > 0)
-        .map((element) => element.animate(keyframes, { duration, easing: 'ease-out', fill }));
-      const captureHeaderPositions = (targetCards) => targetCards
-        .filter((card) => !card.hidden)
-        .flatMap((card) => $$('.cert__top > .media, .cert__name, .cert__issuer', card))
-        .filter((element) => element.getClientRects().length)
-        .map((element) => {
-          const rect = element.getBoundingClientRect();
-          return { element, left: rect.left, top: rect.top };
-        });
-      const animateHeaderShifts = (positions, duration) => positions
-        .map(({ element, left, top }) => {
-          const rect = element.getBoundingClientRect();
-          const x = left - rect.left;
-          const y = top - rect.top;
-          if (duration === 0 || (Math.abs(x) < 1 && Math.abs(y) < 1)) return null;
-          return element.animate(
-            [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'translate(0, 0)' }],
-            { duration, easing: 'cubic-bezier(.22,.61,.36,1)' }
-          );
-        })
-        .filter(Boolean);
-      const waitForAnimations = (animations) => Promise.all(animations.map((animation) => animation.finished));
-      const setButtonsDisabled = (disabled) => cardDetails.forEach((item) => { item.button.disabled = disabled; });
 
-      toggle.addEventListener('change', async () => {
-        const showDetails = toggle.checked;
-        const previousHeights = cards.map((card) => card.getBoundingClientRect().height);
-        const contentDuration = reducedMotion() ? 0 : 180;
-        const cardDuration = reducedMotion() ? 0 : 420;
-        toggle.disabled = true;
-        setButtonsDisabled(true);
+      const updateView = () => {
+        control.hidden = compactWindow.matches;
+        items.forEach(updateCard);
+      };
 
-        if (showDetails) {
-          const previouslyExpanded = new Set(cardDetails
-            .filter((item) => grid.dataset.detailView === 'on' || item.card.dataset.detailsExpanded === 'true')
-            .map((item) => item.card));
-          const headerPositions = captureHeaderPositions(cards);
-          grid.dataset.detailView = 'on';
-          cardDetails.forEach((item) => syncCardButton(item, true));
-          const newlyVisible = cardDetails
-            .filter((item) => !item.card.hidden && !previouslyExpanded.has(item.card))
-            .flatMap((item) => [item.details, $('.cert__cat', item.card)].filter(Boolean));
-          const contentAnimations = animateDetails(
-            newlyVisible,
-            [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
-            contentDuration,
-            'none'
-          );
-          const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
-          const cardAnimations = animateCardHeights(cards, previousHeights, cardDuration);
-          await waitForAnimations([...contentAnimations, ...headerAnimations, ...cardAnimations]);
-        } else {
-          const visibleDetails = cardDetails
-            .filter((item) => !item.card.hidden)
-            .flatMap((item) => [item.details, $('.cert__cat', item.card)].filter(Boolean));
-          const contentAnimations = animateDetails(
-            visibleDetails,
-            [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
-            contentDuration,
-            'forwards'
-          );
-          await waitForAnimations(contentAnimations);
-          const headerPositions = captureHeaderPositions(cards);
-          cardDetails.forEach((item) => syncCardButton(item, false));
-          grid.dataset.detailView = 'off';
-          contentAnimations.forEach((animation) => animation.cancel());
-          const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
-          const cardAnimations = animateCardHeights(cards, previousHeights, cardDuration);
-          await waitForAnimations([...headerAnimations, ...cardAnimations]);
-        }
-
-        setButtonsDisabled(false);
-        toggle.disabled = false;
-      });
-
-      cardDetails.forEach((item) => {
-        item.button.addEventListener('click', async () => {
-          const showDetails = item.card.dataset.detailsExpanded !== 'true';
-          const previousHeight = item.card.getBoundingClientRect().height;
-          const contentDuration = reducedMotion() ? 0 : 180;
-          const cardDuration = reducedMotion() ? 0 : 420;
-          toggle.disabled = true;
-          setButtonsDisabled(true);
-
-          if (showDetails) {
-            const headerPositions = captureHeaderPositions([item.card]);
-            syncCardButton(item, true);
-            const contentAnimations = animateDetails(
-              [item.details, $('.cert__cat', item.card)].filter(Boolean),
-              [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
-              contentDuration,
-              'none'
-            );
-            const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
-            const cardAnimations = animateCardHeights([item.card], [previousHeight], cardDuration);
-            await waitForAnimations([...contentAnimations, ...headerAnimations, ...cardAnimations]);
-          } else {
-            const contentAnimations = animateDetails(
-              [item.details, $('.cert__cat', item.card)].filter(Boolean),
-              [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }],
-              contentDuration,
-              'forwards'
-            );
-            await waitForAnimations(contentAnimations);
-            const headerPositions = captureHeaderPositions([item.card]);
-            syncCardButton(item, false);
-            contentAnimations.forEach((animation) => animation.cancel());
-            const headerAnimations = animateHeaderShifts(headerPositions, cardDuration);
-            const cardAnimations = animateCardHeights([item.card], [previousHeight], cardDuration);
-            await waitForAnimations([...headerAnimations, ...cardAnimations]);
-          }
-
-          setButtonsDisabled(false);
-          toggle.disabled = false;
+      items.forEach((item) => {
+        item.button.addEventListener('click', () => {
+          item.expanded = !item.expanded;
+          updateCard(item);
         });
       });
-
-      grid.dataset.detailView = toggle.checked ? 'on' : 'off';
+      control.addEventListener('change', updateView);
+      compactWindow.addEventListener('change', updateView);
+      updateView();
     }
   };
 
@@ -634,41 +527,6 @@
           if (status) status.textContent = `Highlighting ${count} skills: ${this.labels[level]}`;
         });
       });
-    }
-  };
-
-  /* ------------------------------ Journey ------------------------------ */
-  const Journey = {
-    init() {
-      const tabs = $$('.journey__step');
-      const track = $('.journey__track');
-      if (!tabs.length) return;
-      const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-
-      const select = (index, focus = false) => {
-        tabs.forEach((tab, i) => {
-          const on = i === index;
-          tab.classList.toggle('is-active', on);
-          tab.classList.toggle('is-done', i < index);
-          tab.setAttribute('aria-selected', String(on));
-          tab.tabIndex = on ? 0 : -1;
-          if (panels[i]) panels[i].hidden = !on;
-        });
-        if (track) track.style.setProperty('--journey', tabs.length > 1 ? index / (tabs.length - 1) : 1);
-        if (focus) tabs[index].focus();
-      };
-
-      tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(i));
-        tab.addEventListener('keydown', (e) => {
-          const last = tabs.length - 1;
-          const map = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: last };
-          if (!(e.key in map)) return;
-          e.preventDefault();
-          select((map[e.key] + tabs.length) % tabs.length, true);
-        });
-      });
-      select(0);
     }
   };
 
@@ -817,8 +675,8 @@
     // Score must run before Counters so the counter animates the calculated value
     [
       ['Header', Header], ['Nav', Nav], ['ScrollSpy', ScrollSpy], ['Score', Score],
-      ['Reveal', Reveal], ['Counters', Counters], ['Faq', Faq], ['CertDetails', CertDetails], ['CertFilter', CertFilter],
-      ['SkillFilter', SkillFilter], ['Journey', Journey], ['BackToTop', BackToTop],
+      ['Reveal', Reveal], ['Counters', Counters], ['Faq', Faq], ['CardDetails', CardDetails], ['CertFilter', CertFilter],
+      ['SkillFilter', SkillFilter], ['BackToTop', BackToTop],
       ['Spotlight', Spotlight], ['Parallax', Parallax], ['Utilities', Utilities]
     ].forEach(([name, mod]) => safeInit(name, mod));
     runScrollTasks();
