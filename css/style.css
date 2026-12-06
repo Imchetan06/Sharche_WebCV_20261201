@@ -327,7 +327,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 7. DASHBOARD ---------- */
 .section--dashboard { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
-.dashboard { display: grid; grid-template-columns: 1fr 360px; gap: 1.25rem; align-items: start; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.25rem; align-items: start; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 .stats > .stat:last-child { grid-column: span 2; }
 .stat { padding: 1.25rem 1.25rem 1.1rem; }
@@ -372,7 +372,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .js .score__explainer[hidden] { display: none; }
 .score__explainer:not([hidden]) { animation: fade-up .35s var(--ease); }
 .score__formula { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; background: var(--surface-2); border-radius: 8px; padding: .5rem .7rem; color: var(--ink); }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
 .score__table { width: 100%; border-collapse: collapse; margin: .6rem 0; font-size: .78rem; }
 .score__table th, .score__table td { padding: .4rem .3rem; text-align: right; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
 .score__table th[scope="row"], .score__table thead th:first-child { text-align: left; font-weight: 600; color: var(--ink); white-space: normal; }
@@ -915,7 +915,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .no-js .nav__toggle { display: none; }
   .no-js .nav__menu { position: static; opacity: 1; visibility: visible; transform: none; display: flex; overflow-x: auto; grid-template-columns: none; padding: 0; border: 0; box-shadow: none; background: none; }
   .no-js .site-header { height: auto; }
-  .dashboard { grid-template-columns: 1fr; }
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
   .score { position: relative; top: 0; max-width: 560px; margin-inline: auto; width: 100%; }
 }
 
