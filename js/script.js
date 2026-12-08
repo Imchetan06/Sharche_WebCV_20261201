@@ -441,7 +441,7 @@
     init() {
       const compactWindow = window.matchMedia('(max-width: 960px)');
       this.setup({
-        control: '#cert-view', cards: '.cert', details: '.cert__meta, ul.chips, .cert__link', moreLabel: 'See details'
+        control: '#cert-view', cards: '.cert', details: '.cert__meta, .cert__summary, ul.chips, .cert__link', moreLabel: 'See details'
       }, compactWindow);
       this.setup({
         control: '#journey-view', cards: '.journey__card', details: '.journey__description', moreLabel: 'See more'

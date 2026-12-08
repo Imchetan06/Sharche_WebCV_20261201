@@ -511,6 +511,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cert__cat--other { background: rgba(233, 162, 59, .14); color: #9a5b00; }
 .cert__name { font-size: 1.08rem; margin-bottom: .25rem; }
 .cert__issuer { color: var(--muted); font-size: .9rem; }
+.cert__summary { color: var(--muted); font-size: .88rem; }
 .cert__meta { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .3rem 0 1rem; padding: .7rem .8rem; background: var(--surface-2); border-radius: 12px; font-size: .82rem; }
 .cert__meta dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .cert__meta dd { color: var(--ink); font-weight: 500; }
@@ -618,6 +619,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .journey__card h3 { margin-bottom: .35rem; font-size: var(--fs-h3); }
 .journey__organization { margin: 0; color: var(--ink); font-size: .84rem; font-weight: 600; }
 .journey__description { margin-top: .65rem; color: var(--muted); font-size: var(--fs-sm); }
+@media (width > 960px) {
+  .journey:not(:has(.journey__card[data-details-expanded="false"])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey:not(:has(.journey__card[data-details-expanded="false"])) .journey__milestone:nth-child(even)::before { display: none; }
+}
 .journey__study {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem 1.15rem;
   margin-top: 1.25rem; padding: clamp(1rem, 2vw, 1.5rem);
