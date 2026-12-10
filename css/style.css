@@ -187,7 +187,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chips--sm .chip { font-size: .74rem; }
 
 .pill { font-size: .72rem; font-weight: 600; padding: .25em .7em; border-radius: 99px; white-space: nowrap; }
-.pill--progress { background: rgba(47, 91, 234, .1); color: var(--c-primary-600); }
 .pill--start { background: rgba(233, 162, 59, .14); color: #9a5b00; }
 .pill--almost { background: rgba(15, 163, 163, .12); color: #087878; }
 
@@ -743,6 +742,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tool { display: grid; justify-items: center; text-align: center; gap: .3rem; padding: 1.4rem 1rem 1.2rem; }
 .media--tool { width: 60px; height: 60px; border-radius: 16px; margin-bottom: .5rem; background: var(--grad-soft), var(--surface-2); border: 1px solid var(--line); transition: transform var(--t) var(--ease); }
 .media--tool > img { object-fit: contain; padding: 8px; background: #fff; }
+.media--tool > .icon { width: 28px; height: 28px; color: var(--c-primary); }
 .tool:hover .media--tool { transform: translateY(-3px) rotate(-6deg); }
 .media__ph--initials { font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; color: var(--c-primary); }
 .tool__name { font-weight: 600; color: var(--ink); font-size: .92rem; }
@@ -754,11 +754,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .learn__head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
 .learn__topic { font-size: 1.05rem; }
 .learn__why { color: var(--muted); font-size: .9rem; margin: 0; }
-.learn__why strong { color: var(--ink); }
 .progress { height: 8px; border-radius: 99px; background: var(--line-2); overflow: hidden; margin-top: auto; }
 .progress span { display: block; height: 100%; width: calc(var(--p) * 1%); border-radius: inherit; background: var(--grad); background-size: 200% 100%; animation: gradient-shift 4s ease-in-out infinite alternate; transform-origin: left; transition: transform 1.4s var(--ease) .15s; }
 .js .learn:not(.is-visible) .progress span { transform: scaleX(0); }
 .learn__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; font-size: .8rem; color: var(--muted); }
+.learn__status { display: inline-flex; align-items: center; gap: .5rem; }
+.learn__status .status-pill__dot { width: 8px; height: 8px; }
 .learn__foot a { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; text-decoration: none; }
 
 /* ---------- 15. VALUES & LANGUAGES ---------- */
