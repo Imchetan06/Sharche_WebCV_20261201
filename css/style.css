@@ -784,12 +784,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lang:hover .lang__dots i { transform: scale(1.15); }
 
 /* ---------- 16. EXTRAS & LINKS ---------- */
-.extras { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .9rem; }
-.extra { padding: 1.1rem 1.2rem; }
-.extra:hover { border-color: rgba(47, 91, 234, .3); box-shadow: var(--sh-2); }
-.extra h3 { display: flex; align-items: center; gap: .5rem; font-size: .95rem; margin-bottom: .35rem; }
-.extra h3 .icon { color: var(--c-teal); }
-.extra p { color: var(--muted); font-size: .88rem; }
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.extra { display: flex; flex-direction: column; gap: .55rem; min-width: 0; padding: clamp(1.1rem, 2vw, 1.4rem); }
+.extra:hover { border-color: color-mix(in srgb, var(--extra-accent) 30%, var(--line)); box-shadow: var(--sh-2); }
+.extra--cooking { --extra-accent: #9a5b00; }
+.extra--gym { --extra-accent: #087878; }
+.extra--travel { --extra-accent: var(--c-primary-600); }
+.extra--reading { --extra-accent: #5b3fd6; }
+.extra__icon {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: .25rem;
+  border-radius: 12px; color: var(--extra-accent); background: color-mix(in srgb, var(--extra-accent) 11%, var(--surface));
+}
+.extra__icon .icon { width: 22px; height: 22px; }
+.extra h3 { font-size: 1.05rem; }
+.extra p { margin: 0; color: var(--muted); font-size: .88rem; }
+.extra__links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: .35rem; }
+.extra__links [aria-disabled="true"] {
+  --_bg: var(--surface-2); --_fg: var(--muted); border-color: var(--line); cursor: default; transform: none;
+}
+.extra__favourites { margin-top: auto; padding: .65rem .8rem; border-radius: var(--r-sm); background: var(--surface-2); }
+.extra__favourites h4 { margin-bottom: .25rem; font-size: .85rem; }
+.extra__favourites ol { list-style: decimal; padding-inline-start: 1.15rem; color: var(--ink-2); font-size: .82rem; }
 
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .link-card { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; text-decoration: none; color: var(--ink); }
@@ -971,6 +986,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .stat { padding: 1rem; }
   .stat__label { font-size: .8rem; }
   .projects, .certs, .values, .learning { grid-template-columns: 1fr; }
+  .extras { grid-template-columns: minmax(0, 1fr); }
   .timeline { padding-left: 1.9rem; }
   .timeline::before { left: 7px; }
   .timeline__node { left: -1.9rem; width: 16px; height: 16px; top: 1.6rem; }
